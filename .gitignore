@@ -1,0 +1,19 @@
+# Node modules (si se usa npm en el futuro)
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Archivos temporales
+.temp
+temp/
