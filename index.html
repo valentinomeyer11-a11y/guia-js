@@ -7,14 +7,71 @@
 </head>
 <body>
   <h1>Guía de ejercicios JavaScript</h1>
+
+  <!-- Panel de resultados generales -->
   <section class="panel">
-    <h2>Zona de prueba</h2>
-    <p id="mensaje">Acá se mostrarán los resultados...</p>
-    <input id="dato" type="text" placeholder="Ingresá un dato">
-    <input id="dato2" type="text" placeholder="Ingresá otro dato">
-    <button id="btn">Ejecutar</button>
-    <button id="btnLimpiar">Limpiar</button>
+    <h2>Zona de resultados</h2>
+    <p id="mensaje">Acá se mostrarán los resultados de los ejercicios...</p>
+    <div id="resultados" class="resultados"></div>
+  </section>
+
+  <!-- Panel de ejercicios interactivos -->
+  <section class="panel">
+    <h2>Ejercicios Interactivos</h2>
+
+    <!-- Selector de ejercicio -->
+    <div class="selector">
+      <label for="ejercicioSelect">Seleccionar ejercicio:</label>
+      <select id="ejercicioSelect">
+        <option value="3">Ejercicio 3: Convertir texto a número</option>
+        <option value="5">Ejercicio 5: Estado del jugador según vida</option>
+        <option value="12">Ejercicio 12: Buscar objeto en inventario</option>
+        <option value="13">Ejercicio 13: Función de saludo</option>
+        <option value="14">Ejercicio 14: Calcular daño</option>
+        <option value="15">Ejercicio 15: Arrow functions (suma)</option>
+        <option value="21">Ejercicio 21: Buscar personaje</option>
+        <option value="24">Ejercicio 24: Sumar puntos</option>
+        <option value="25">Ejercicio 25: Validar nombre de usuario</option>
+        <option value="26">Ejercicio 26: LocalStorage</option>
+      </select>
+      <p id="etiquetaEjercicio" style="font-weight: bold; color: #2196F3; margin-top: 10px; font-size: 1.1em;">Ejercicio 3: Convertir texto a número</p>
+    </div>
+
+    <!-- Sección de ayuda dinámica -->
+    <div class="ayuda-box">
+      <p id="ayudaEjercicio" style="color: #666; font-style: italic; background: #f0f0f0; padding: 10px; border-radius: 5px; border-left: 4px solid #2196F3;">ℹ️ Ingresa un número (como texto o número) para convertirlo y sumarle 10</p>
+    </div>
+
+    <!-- Inputs generales -->
+    <div class="inputs">
+      <input id="dato" type="text" placeholder="Ingresá un dato">
+      <input id="dato2" type="text" placeholder="Ingresá otro dato (opcional)">
+      <input id="numeroInput" type="number" placeholder="Ingresá un número">
+    </div>
+
+    <!-- Botones de acción -->
+    <div class="botones">
+      <button id="btn">Ejecutar Ejercicio</button>
+      <button id="btnLimpiar">Limpiar</button>
+      <button id="btnMostrarTodos">Mostrar Todos los Resultados</button>
+    </div>
+
+    <!-- Lista de resultados -->
     <ul id="lista"></ul>
+  </section>
+
+  <!-- Panel de información -->
+  <section class="panel info">
+    <h2>Información</h2>
+    <p><strong>¿Cómo usar?</strong></p>
+    <ul>
+      <li>Selecciona un ejercicio del menú desplegable</li>
+      <li>Ingresa los datos requeridos en los campos</li>
+      <li>Haz clic en "Ejecutar Ejercicio"</li>
+      <li>Los resultados aparecerán arriba</li>
+      <li>Usa "Mostrar Todos los Resultados" para ver todos los ejercicios</li>
+    </ul>
+    <p><strong>Nota:</strong> Abre la consola del navegador (F12) para ver todos los resultados de los ejercicios automáticos.</p>
   </section>
 
   <script src="data.js"></script>

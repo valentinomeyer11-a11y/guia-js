@@ -23,7 +23,17 @@ console.log("Puntaje final:", puntajeFinal);
 
 // -------- EJERCICIO 3: Convertir texto a número --------
 console.log("\n=== EJERCICIO 3: Convertir texto a número ===");
-// Se ejecuta cuando el usuario hace clic en el botón (ver evento más abajo)
+// Se ejecuta cuando el usuario hace clic en el botón (ver evento más abajo)const input = document.getElementById("dato");
+const boton = document.getElementById("btn");
+const mensaje = document.getElementById("mensaje");
+
+boton.addEventListener("click", function () {
+ const valor = input.value;
+
+ // Convertir valor a número
+ // Sumar 10
+ // Mostrar el resultado en pantalla
+});
 
 // -------- EJERCICIO 4: Validar edad mínima --------
 console.log("\n=== EJERCICIO 4: Validar edad mínima ===");
@@ -38,21 +48,21 @@ if (edadJugador >= 13) {
 console.log("\n=== EJERCICIO 5: Estado del jugador según vida ===");
 function mostrarEstadoJugador(vidaJugador) {
   if (vidaJugador > 70) {
-    console.log("Jugador en buen estado");
+    return "Jugador en buen estado";
   } else if (vidaJugador >= 30 && vidaJugador <= 70) {
-    console.log("Jugador herido");
+    return "Jugador herido";
   } else if (vidaJugador >= 1 && vidaJugador < 30) {
-    console.log("Jugador en peligro");
+    return "Jugador en peligro";
   } else if (vidaJugador === 0) {
-    console.log("Game Over");
+    return "Game Over";
   } else {
-    console.log("Vida inválida");
+    return "Vida inválida";
   }
 }
-mostrarEstadoJugador(85);
-mostrarEstadoJugador(50);
-mostrarEstadoJugador(10);
-mostrarEstadoJugador(0);
+console.log("Vida 85:", mostrarEstadoJugador(85));
+console.log("Vida 50:", mostrarEstadoJugador(50));
+console.log("Vida 10:", mostrarEstadoJugador(10));
+console.log("Vida 0:", mostrarEstadoJugador(0));
 
 // -------- EJERCICIO 6: Menú de opciones --------
 console.log("\n=== EJERCICIO 6: Menú de opciones ===");
@@ -132,9 +142,9 @@ if (inventario12.includes("llave")) {
 // -------- EJERCICIO 13: Crear una función de saludo --------
 console.log("\n=== EJERCICIO 13: Crear una función de saludo ===");
 function saludarUsuario(nombre) {
-  console.log("Bienvenido/a, " + nombre);
+  return "Bienvenido/a, " + nombre;
 }
-saludarUsuario("Milo");
+console.log(saludarUsuario("Milo"));
 
 // -------- EJERCICIO 14: Función para calcular daño --------
 console.log("\n=== EJERCICIO 14: Función para calcular daño ===");
@@ -226,25 +236,6 @@ if (mensajeElement) {
   mensajeElement.style.color = "#4CAF50";
 }
 
-// -------- EJERCICIO 24: Botón que suma puntos (EVENTOS) --------
-console.log("\n=== EJERCICIO 24: Botón que suma puntos ===");
-const boton = document.getElementById("btn");
-const mensaje = document.getElementById("mensaje");
-let puntos = 0;
-
-boton.addEventListener("click", function () {
-  puntos += 10;
-  mensaje.textContent = "Puntos: " + puntos;
-});
-
-// -------- EJERCICIO 25: Validar nombre de usuario --------
-console.log("\n=== EJERCICIO 25: Validar nombre de usuario ===");
-const inputDato = document.getElementById("dato");
-const btnEjercicio25 = document.getElementById("btn");
-
-// Solo se valida cuando hace clic en el botón (ver listener arriba)
-// La función de validación se combina con el ejercicio 24
-
 // -------- EJERCICIO 26: Guardar puntaje en LocalStorage --------
 console.log("\n=== EJERCICIO 26: Guardar puntaje en LocalStorage ===");
 const jugadorLS = {
@@ -261,14 +252,340 @@ const jugadorRecuperado = JSON.parse(localStorage.getItem("jugador"));
 console.log("Jugador recuperado:", jugadorRecuperado);
 
 // =====================================================
-// INICIALIZAR - limpiar en cada recarga
+// FUNCIONES PARA EJERCICIOS INTERACTIVOS
 // =====================================================
 
-// Botón limpiar
-const btnLimpiar = document.getElementById("btnLimpiar");
-btnLimpiar.addEventListener("click", function () {
-  inputDato.value = "";
-  document.getElementById("dato2").value = "";
-  mensaje.textContent = "Datos limpios";
-  puntos = 0;
+// Función para ejecutar ejercicio seleccionado
+function ejecutarEjercicioInteractivo() {
+  const ejercicioSelect = document.getElementById("ejercicioSelect");
+  const ejercicio = ejercicioSelect.value;
+  const inputDato = document.getElementById("dato");
+  const inputDato2 = document.getElementById("dato2");
+  const inputNumero = document.getElementById("numeroInput");
+  const mensaje = document.getElementById("mensaje");
+  const resultados = document.getElementById("resultados");
+
+  let resultado = "";
+
+  switch (ejercicio) {
+    case "3":
+      // Convertir texto a número
+      const valor = inputDato.value;
+      if (valor.trim() !== "") {
+        let numero;
+
+        // Intentar convertir directamente primero
+        numero = Number(valor);
+
+        // Si no es un número válido, intentar extraer números de texto alfanumérico
+        if (isNaN(numero)) {
+          // Usar expresión regular para extraer el primer número encontrado
+          const numeroExtraido = valor.match(/(\d+)/);
+          if (numeroExtraido) {
+            numero = Number(numeroExtraido[0]);
+            const resultadoSuma = numero + 10;
+            resultado = `Ejercicio 3: "${valor}" contiene "${numeroExtraido[0]}", convertido a número es ${numero}, sumado 10 = ${resultadoSuma}`;
+          } else {
+            resultado = "Ejercicio 3: No se encontró ningún número en el texto ingresado";
+          }
+        } else {
+          // Es un número válido directamente
+          const resultadoSuma = numero + 10;
+          resultado = `Ejercicio 3: "${valor}" convertido a número es ${numero}, sumado 10 = ${resultadoSuma}`;
+        }
+      } else {
+        resultado = "Ejercicio 3: Ingresa un valor en el primer campo";
+      }
+      break;
+
+    case "5":
+      // Estado del jugador según vida
+      const vidaInput = parseInt(inputNumero.value);
+      if (!isNaN(vidaInput)) {
+        resultado = `Ejercicio 5: ${mostrarEstadoJugador(vidaInput)}`;
+      } else {
+        resultado = "Ejercicio 5: Ingresa un número válido para la vida";
+      }
+      break;
+
+    case "12":
+      // Buscar objeto en inventario
+      const objetoBuscar = inputDato.value.toLowerCase();
+      if (objetoBuscar) {
+        const inventarioBusqueda = ["espada", "poción", "llave", "escudo"];
+        if (inventarioBusqueda.includes(objetoBuscar)) {
+          resultado = `Ejercicio 12: ¡La puerta se abre! Encontraste "${objetoBuscar}"`;
+        } else {
+          resultado = `Ejercicio 12: Necesitás una llave. "${objetoBuscar}" no está en el inventario`;
+        }
+      } else {
+        resultado = "Ejercicio 12: Ingresa el nombre de un objeto a buscar";
+      }
+      break;
+
+    case "13":
+      // Función de saludo
+      const nombreSaludo = inputDato.value;
+      if (nombreSaludo) {
+        resultado = `Ejercicio 13: ${saludarUsuario(nombreSaludo)}`;
+      } else {
+        resultado = "Ejercicio 13: Ingresa un nombre para saludar";
+      }
+      break;
+
+    case "14":
+      // Calcular daño
+      const vidaCalc = parseInt(inputDato.value);
+      const danioCalc = parseInt(inputDato2.value);
+      if (!isNaN(vidaCalc) && !isNaN(danioCalc)) {
+        const vidaRestante = calcularVidaRestante(vidaCalc, danioCalc);
+        resultado = `Ejercicio 14: Vida inicial: ${vidaCalc}, Daño: ${danioCalc}, Vida restante: ${vidaRestante}`;
+      } else {
+        resultado = "Ejercicio 14: Ingresa números válidos para vida y daño";
+      }
+      break;
+
+    case "15":
+      // Arrow functions (suma)
+      const num1 = parseFloat(inputDato.value);
+      const num2 = parseFloat(inputDato2.value);
+      if (!isNaN(num1) && !isNaN(num2)) {
+        resultado = `Ejercicio 15: ${num1} + ${num2} = ${sumar(num1, num2)}`;
+      } else {
+        resultado = "Ejercicio 15: Ingresa dos números para sumar";
+      }
+      break;
+
+    case "21":
+      // Buscar personaje
+      const nombreBuscar = inputDato.value;
+      if (nombreBuscar) {
+        const personajeEncontrado = personajes.find(p => p.nombre.toLowerCase() === nombreBuscar.toLowerCase());
+        if (personajeEncontrado) {
+          resultado = `Ejercicio 21: Personaje encontrado: ${personajeEncontrado.nombre} (${personajeEncontrado.tipo}, Nivel ${personajeEncontrado.nivel}, Vida ${personajeEncontrado.vida})`;
+        } else {
+          resultado = `Ejercicio 21: No se encontró el personaje "${nombreBuscar}"`;
+        }
+      } else {
+        resultado = "Ejercicio 21: Ingresa el nombre de un personaje a buscar";
+      }
+      break;
+
+    case "24":
+      // Sumar puntos (ya implementado)
+      resultado = "Ejercicio 24: Usa el botón 'Ejecutar' para sumar puntos (se acumulan)";
+      break;
+
+    case "25":
+      // Validar nombre de usuario
+      const nombreValidar = inputDato.value;
+      if (nombreValidar.trim() === "") {
+        resultado = "Ejercicio 25: Ingresá un nombre para continuar";
+      } else {
+        resultado = `Ejercicio 25: Bienvenido/a, ${nombreValidar}`;
+      }
+      break;
+
+    case "26":
+      // LocalStorage
+      const nombreLS = inputDato.value || "Jugador";
+      const puntajeLS = parseInt(inputNumero.value) || 1000;
+      const jugadorParaGuardar = { nombre: nombreLS, puntaje: puntajeLS };
+
+      localStorage.setItem("jugadorActual", JSON.stringify(jugadorParaGuardar));
+      const recuperado = JSON.parse(localStorage.getItem("jugadorActual"));
+
+      resultado = `Ejercicio 26: Guardado en LocalStorage: ${JSON.stringify(recuperado)}`;
+      break;
+
+    default:
+      resultado = "Selecciona un ejercicio válido";
+  }
+
+  mensaje.textContent = resultado;
+  resultados.innerHTML = `<div style="padding: 10px; background: #e8f5e8; border-radius: 5px;">${resultado}</div>`;
+}
+
+// Función para mostrar todos los resultados
+function mostrarTodosLosResultados() {
+  const resultados = document.getElementById("resultados");
+  const mensaje = document.getElementById("mensaje");
+
+  let html = "<h3>📊 Todos los Resultados de Ejercicios</h3>";
+
+  // Ejercicios básicos
+  html += "<h4>🔢 Ejercicios Básicos</h4>";
+  html += `<p><strong>Ej. 1:</strong> Jugador: ${nombre}, Edad: ${edad}, Vida: ${vida}</p>`;
+  html += `<p><strong>Ej. 2:</strong> Puntaje final: ${puntajeFinal}</p>`;
+  html += `<p><strong>Ej. 4:</strong> Edad ${edadJugador}: ${edadJugador >= 13 ? 'Puede jugar' : 'No puede jugar todavía'}</p>`;
+
+  // Estados de vida
+  html += "<h4>❤️ Estados de Vida</h4>";
+  html += `<p><strong>Ej. 5:</strong> Vida 85: ${mostrarEstadoJugador(85)}</p>`;
+  html += `<p><strong>Ej. 5:</strong> Vida 50: ${mostrarEstadoJugador(50)}</p>`;
+  html += `<p><strong>Ej. 5:</strong> Vida 10: ${mostrarEstadoJugador(10)}</p>`;
+
+  // Inventario
+  html += "<h4>🎒 Inventario</h4>";
+  html += `<p><strong>Ej. 9:</strong> Primer objeto: ${inventario[0]}, Último: ${inventario[inventario.length - 1]}</p>`;
+  html += `<p><strong>Ej. 11:</strong> Mochila final: ${JSON.stringify(mochila)}</p>`;
+
+  // Funciones
+  html += "<h4>⚡ Funciones</h4>";
+  html += `<p><strong>Ej. 13:</strong> ${saludarUsuario("Usuario")}</p>`;
+  html += `<p><strong>Ej. 14:</strong> Vida restante: ${calcularVidaRestante(100, 30)}</p>`;
+  html += `<p><strong>Ej. 15:</strong> 10 + 5 = ${sumar(10, 5)}</p>`;
+
+  // Arrays y objetos
+  html += "<h4>📋 Arrays y Objetos</h4>";
+  html += `<p><strong>Ej. 19:</strong> Personajes fuertes: ${personajesFuertes.map(p => p.nombre).join(", ")}</p>`;
+  html += `<p><strong>Ej. 20:</strong> Nombres: ${nombres.join(", ")}</p>`;
+  html += `<p><strong>Ej. 22:</strong> Vida total: ${vidaTotal}</p>`;
+
+  // LocalStorage
+  html += "<h4>💾 LocalStorage</h4>";
+  html += `<p><strong>Ej. 26:</strong> Recuperado: ${JSON.stringify(jugadorRecuperado)}</p>`;
+
+  resultados.innerHTML = html;
+  mensaje.textContent = "Mostrando todos los resultados - Revisa la zona de abajo";
+}
+
+// =====================================================
+// INICIALIZACIÓN DE EVENTOS
+// =====================================================
+
+// Configuración de placeholders y datos para cada ejercicio
+const ejerciciosConfig = {
+  "3": {
+    descripcion: "Ejercicio 3: Convertir texto a número",
+    placeholder1: "Ej: 25, \"abc123def\" o \"puntos: 50\"",
+    placeholder2: "",
+    placeholderNumero: "",
+    ayuda: "Ingresa un número o texto alfanumérico - extraerá el primer número encontrado y le sumará 10"
+  },
+  "5": {
+    descripcion: "Ejercicio 5: Estado del jugador según vida",
+    placeholder1: "",
+    placeholder2: "",
+    placeholderNumero: "Ej: 85, 50, 10 o 0 (vida del jugador)",
+    ayuda: "Ingresa la vida del jugador (0-100) para ver su estado"
+  },
+  "12": {
+    descripcion: "Ejercicio 12: Buscar objeto en inventario",
+    placeholder1: "Ej: espada, poción, llave o escudo",
+    placeholder2: "",
+    placeholderNumero: "",
+    ayuda: "Busca objetos en el inventario: espada, poción, llave, escudo"
+  },
+  "13": {
+    descripcion: "Ejercicio 13: Función de saludo",
+    placeholder1: "Ej: Juan",
+    placeholder2: "",
+    placeholderNumero: "",
+    ayuda: "Ingresa tu nombre para recibir un saludo personalizado"
+  },
+  "14": {
+    descripcion: "Ejercicio 14: Calcular daño",
+    placeholder1: "Ej: 100 (vida del jugador)",
+    placeholder2: "Ej: 30 (daño a recibir)",
+    placeholderNumero: "",
+    ayuda: "Ingresa vida y daño para calcular la vida restante"
+  },
+  "15": {
+    descripcion: "Ejercicio 15: Arrow functions (suma)",
+    placeholder1: "Ej: 10 (primer número)",
+    placeholder2: "Ej: 5 (segundo número)",
+    placeholderNumero: "",
+    ayuda: "Ingresa dos números para sumarlos usando arrow functions"
+  },
+  "21": {
+    descripcion: "Ejercicio 21: Buscar personaje",
+    placeholder1: "Ej: Kai, Luna, Nina o Vex",
+    placeholder2: "",
+    placeholderNumero: "",
+    ayuda: "Ingresa el nombre de un personaje disponible"
+  },
+  "24": {
+    descripcion: "Ejercicio 24: Sumar puntos",
+    placeholder1: "",
+    placeholder2: "",
+    placeholderNumero: "",
+    ayuda: "Haz clic en Ejecutar para sumar 10 puntos (se acumulan)"
+  },
+  "25": {
+    descripcion: "Ejercicio 25: Validar nombre de usuario",
+    placeholder1: "Ej: MiNombreDeUsuario",
+    placeholder2: "",
+    placeholderNumero: "",
+    ayuda: "Ingresa un nombre de usuario válido (no vacío)"
+  },
+  "26": {
+    descripcion: "Ejercicio 26: LocalStorage",
+    placeholder1: "Ej: Luna",
+    placeholder2: "",
+    placeholderNumero: "Ej: 1500 (puntaje)",
+    ayuda: "Ingresa nombre y puntaje para guardar en LocalStorage"
+  }
+};
+
+// Función para actualizar los placeholders según el ejercicio seleccionado
+function actualizarPlaceholders() {
+  const ejercicioSelect = document.getElementById("ejercicioSelect");
+  const ejercicio = ejercicioSelect.value;
+  const config = ejerciciosConfig[ejercicio];
+  const labelEjercicio = document.getElementById("etiquetaEjercicio");
+  const inputDato = document.getElementById("dato");
+  const inputDato2 = document.getElementById("dato2");
+  const inputNumero = document.getElementById("numeroInput");
+  const ayudaElement = document.getElementById("ayudaEjercicio");
+
+  if (config) {
+    // Actualizar etiqueta
+    if (labelEjercicio) {
+      labelEjercicio.textContent = config.descripcion;
+    }
+
+    // Actualizar placeholders
+    inputDato.placeholder = config.placeholder1 || "Ingresá un dato";
+    inputDato2.placeholder = config.placeholder2 || "Ingresá otro dato (opcional)";
+    inputNumero.placeholder = config.placeholderNumero || "Ingresá un número";
+
+    // Actualizar ayuda
+    if (ayudaElement) {
+      ayudaElement.textContent = "ℹ️ " + config.ayuda;
+    }
+
+    // Mostrar/ocultar inputs innecesarios
+    inputDato.style.display = config.placeholder1 ? "block" : "none";
+    inputDato2.style.display = config.placeholder2 ? "block" : "none";
+    inputNumero.style.display = config.placeholderNumero ? "block" : "none";
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  const btnEjecutar = document.getElementById("btn");
+  const btnLimpiar = document.getElementById("btnLimpiar");
+  const btnMostrarTodos = document.getElementById("btnMostrarTodos");
+  const ejercicioSelect = document.getElementById("ejercicioSelect");
+
+  // Evento para cambiar ejercicio
+  ejercicioSelect.addEventListener("change", actualizarPlaceholders);
+
+  // Evento para ejecutar ejercicio seleccionado
+  btnEjecutar.addEventListener("click", ejecutarEjercicioInteractivo);
+
+  // Evento para limpiar
+  btnLimpiar.addEventListener("click", function () {
+    document.getElementById("dato").value = "";
+    document.getElementById("dato2").value = "";
+    document.getElementById("numeroInput").value = "";
+    document.getElementById("mensaje").textContent = "Datos limpios";
+    document.getElementById("resultados").innerHTML = "";
+  });
+
+  // Evento para mostrar todos los resultados
+  btnMostrarTodos.addEventListener("click", mostrarTodosLosResultados);
+
+  // Inicializar placeholders al cargar
+  actualizarPlaceholders();
 });
